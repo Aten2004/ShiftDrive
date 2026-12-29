@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ShiftDrive">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1812" />
+      <stop offset="55%" stop-color="#0f0d0a" />
+      <stop offset="100%" stop-color="#080706" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3deb3" />
+      <stop offset="52%" stop-color="#d9b97b" />
+      <stop offset="100%" stop-color="#a88446" />
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d9b97b" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#f0d9a8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#d9b97b" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian rounded frame -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" />
+  <rect
+    x="16"
+    y="16"
+    width="480"
+    height="480"
+    rx="112"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-opacity="0.52"
+    stroke-width="8"
+  />
+
+  <!-- Sweeping horizon road curve above wordmark -->
+  <path
+    d="M 88 308 Q 256 238 424 308"
+    fill="none"
+    stroke="url(#goldLine)"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 122 330 Q 256 276 390 330"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-opacity="0.32"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+
+  <!-- Bold centered SD monogram -->
+  <text
+    x="256"
+    y="246"
+    text-anchor="middle"
+    fill="url(#gold)"
+    font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
+    font-size="184"
+    font-weight="800"
+    letter-spacing="-6"
+  >SD</text>
+
+  <!-- Clean SHIFTDRIVE wordmark -->
+  <text
+    x="256"
+    y="398"
+    text-anchor="middle"
+    fill="#f6f3ee"
+    fill-opacity="0.94"
+    font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
+    font-size="42"
+    font-weight="700"
+    letter-spacing="10"
+  >SHIFTDRIVE</text>
+</svg>
