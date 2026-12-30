@@ -168,7 +168,7 @@ export function AppSettingsModal(props: AppSettingsModalProps) {
         {/* Header with ShiftDrive Logo & Version */}
         <div className="flex items-center justify-between border-b border-[var(--sd-border)] px-6 py-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="ShiftDrive" className="h-9 w-9 rounded-xl" />
+            <img src="/logo.png" alt="ShiftDrive" className="h-10 w-10 rounded-xl object-cover" />
             <div>
               <h2 className="text-lg font-semibold leading-tight text-[var(--sd-ink)]">
                 {th ? 'ตั้งค่าหน้าจอ' : 'Display & Settings'}

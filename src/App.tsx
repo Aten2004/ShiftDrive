@@ -303,7 +303,7 @@ export function App() {
         <header className="flex items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <div className="flex items-center gap-2.5">
-              <img src="/logo.svg" alt="ShiftDrive" className="h-7 w-7 rounded-lg" />
+              <img src="/logo.png" alt="ShiftDrive" className="h-8 w-8 rounded-lg object-cover" />
               <span className="sd-display text-sm font-semibold tracking-wide text-[var(--sd-ink)]">
                 ShiftDrive
               </span>
