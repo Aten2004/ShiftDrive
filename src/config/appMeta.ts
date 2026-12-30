@@ -4,13 +4,15 @@ export const APP_VERSION_CODE =
   typeof __APP_VERSION_CODE__ !== 'undefined' ? __APP_VERSION_CODE__ : 1;
 
 export const GITHUB_REPO_KEY = 'shiftdrive_github_repo_v1';
+export const DEFAULT_GITHUB_REPO = 'Aten2004/ShiftDrive';
 
 export function getSavedGithubRepo(): string {
-  if (typeof window === 'undefined') return '';
+  if (typeof window === 'undefined') return DEFAULT_GITHUB_REPO;
   try {
-    return window.localStorage.getItem(GITHUB_REPO_KEY)?.trim() ?? '';
+    const saved = window.localStorage.getItem(GITHUB_REPO_KEY)?.trim();
+    return saved || DEFAULT_GITHUB_REPO;
   } catch {
-    return '';
+    return DEFAULT_GITHUB_REPO;
   }
 }
 
