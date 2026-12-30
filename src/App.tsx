@@ -209,11 +209,6 @@ export function App() {
     async (companion: CompanionAppId = 'youtube') => {
       const nextCompanion: CompanionAppId = companion === 'none' ? 'youtube' : companion;
       const res = await launchSplitScreen('maps', nextCompanion, lang);
-      if (res.needsAccessibility) {
-        addToast({ variant: 'warning', title: res.title });
-        void openBoxSettings('accessibility', lang);
-        return;
-      }
       if (!res.ok) addToast({ variant: 'info', title: res.title });
     },
     [addToast, lang]
@@ -235,11 +230,6 @@ export function App() {
       setRouteDestination(label);
       if (place.autoSplit && place.companionApp !== 'none') {
         const res = await launchSplitScreen('maps', place.companionApp, lang);
-        if (res.needsAccessibility) {
-          addToast({ variant: 'warning', title: res.title });
-          void openBoxSettings('accessibility', lang);
-          return;
-        }
         if (!res.ok) addToast({ variant: 'info', title: res.title });
         return;
       }

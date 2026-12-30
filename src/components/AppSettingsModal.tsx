@@ -66,7 +66,6 @@ export function AppSettingsModal(props: AppSettingsModalProps) {
   const [perms, setPerms] = useState<PermissionsStatus>({
     location: false,
     bluetooth: false,
-    accessibility: false,
     installPackages: false,
   });
   const [repoInput, setRepoInput] = useState<string>(() => getSavedGithubRepo());
@@ -385,19 +384,13 @@ export function AppSettingsModal(props: AppSettingsModalProps) {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {[
                 {
                   key: 'location',
                   label: th ? 'GPS ตำแหน่ง' : 'GPS Location',
                   ok: perms.location,
                   action: () => void requestBoxPermissions().then(setPerms),
-                },
-                {
-                  key: 'accessibility',
-                  label: th ? 'แบ่ง 2 จอ (Accessibility)' : 'Split Screen Service',
-                  ok: perms.accessibility,
-                  action: () => void openBoxSettings('accessibility', props.lang),
                 },
                 {
                   key: 'bluetooth',

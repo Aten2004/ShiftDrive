@@ -72,7 +72,6 @@ export interface InstalledAndroidApp {
 export interface PermissionsStatus {
   location: boolean;
   bluetooth: boolean;
-  accessibility: boolean;
   installPackages: boolean;
 }
 
@@ -102,13 +101,13 @@ export interface ShiftDriveLauncherPlugin {
   getInstalledApps(): Promise<{ apps: InstalledAndroidApp[] }>;
   launchPackage(opts: { packageName: string; uri?: string }): Promise<{ ok: boolean; error?: string }>;
   openSystemSettings(opts: {
-    section: 'main' | 'wifi' | 'bluetooth' | 'accessibility' | 'install_unknown';
+    section: 'main' | 'wifi' | 'bluetooth' | 'install_unknown';
   }): Promise<{ ok: boolean }>;
   openCarOemHome(): Promise<{ ok: boolean; message?: string }>;
   launchSplitScreen(opts: {
     primaryPackage: string;
     secondaryPackage: string;
-  }): Promise<{ ok: boolean; needsAccessibility?: boolean; fallbackFullscreen?: boolean }>;
+  }): Promise<{ ok: boolean; fallbackFullscreen?: boolean }>;
   getPermissionsStatus(): Promise<PermissionsStatus>;
   requestPermissions(): Promise<PermissionsStatus>;
   getPairedBluetoothDevices(): Promise<{ devices: PairedBluetoothDevice[] }>;
@@ -135,7 +134,6 @@ export interface BridgeActionResult {
   nativeExecuted: boolean;
   title: string;
   description?: string;
-  needsAccessibility?: boolean;
 }
 
 // Fallback icon mapping for real Android package names (used when iconDataUrl is absent)
@@ -352,17 +350,6 @@ export async function launchSplitScreen(
       primaryPackage: primary.packageName,
       secondaryPackage: secondary.packageName,
     });
-    if (res.needsAccessibility) {
-      return {
-        ok: false,
-        nativeExecuted: true,
-        needsAccessibility: true,
-        title:
-          lang === 'th'
-            ? 'กรุณาเปิดสิทธิ์แบ่งจอ (Accessibility) 1 ครั้งในตั้งค่า'
-            : 'Please enable Accessibility once in Settings',
-      };
-    }
     return {
       ok: res.ok,
       nativeExecuted: true,
@@ -384,7 +371,7 @@ export async function launchSplitScreen(
 }
 
 export async function openBoxSettings(
-  section: 'main' | 'wifi' | 'bluetooth' | 'accessibility' | 'install_unknown',
+  section: 'main' | 'wifi' | 'bluetooth' | 'install_unknown',
   lang: Language
 ): Promise<BridgeActionResult> {
   if (!isNativeAndroid()) {
@@ -510,7 +497,6 @@ export async function getPermissionsStatus(): Promise<PermissionsStatus> {
     return {
       location: false,
       bluetooth: false,
-      accessibility: false,
       installPackages: false,
     };
   }
@@ -520,7 +506,6 @@ export async function getPermissionsStatus(): Promise<PermissionsStatus> {
     return {
       location: false,
       bluetooth: false,
-      accessibility: false,
       installPackages: false,
     };
   }

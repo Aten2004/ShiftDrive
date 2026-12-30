@@ -223,9 +223,6 @@ public class ShiftDriveLauncherPlugin extends Plugin {
                     case "bluetooth":
                         intent = new Intent(Settings.ACTION_BLUETOOTH_SETTINGS);
                         break;
-                    case "accessibility":
-                        intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
-                        break;
                     case "install_unknown":
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                             intent = new Intent(
@@ -307,15 +304,8 @@ public class ShiftDriveLauncherPlugin extends Plugin {
         String primaryPkg = call.getString("primaryPackage", "com.google.android.apps.maps");
         String secondaryPkg = call.getString("secondaryPackage", "com.google.android.youtube");
 
-        if (!SplitScreenService.isRunning()) {
-            JSObject out = new JSObject();
-            out.put("ok", false);
-            out.put("needsAccessibility", true);
-            call.resolve(out);
-            return;
-        }
-
         mainHandler.post(() -> {
+            PackageManager pm = getContext().getPackageManager();
             boolean primaryOk = launchIntentInternal(primaryPkg, null);
             if (!primaryOk) {
                 JSObject out = new JSObject();
@@ -326,25 +316,32 @@ public class ShiftDriveLauncherPlugin extends Plugin {
             }
 
             mainHandler.postDelayed(() -> {
-                boolean toggled = SplitScreenService.triggerSplitScreen();
-                if (!toggled) {
+                try {
+                    Intent secondary = pm.getLaunchIntentForPackage(secondaryPkg);
+                    if (secondary == null) {
+                        JSObject out = new JSObject();
+                        out.put("ok", false);
+                        out.put("fallbackFullscreen", true);
+                        call.resolve(out);
+                        return;
+                    }
+                    secondary.addFlags(
+                            Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT
+                                    | Intent.FLAG_ACTIVITY_NEW_TASK
+                                    | Intent.FLAG_ACTIVITY_MULTIPLE_TASK
+                    );
+                    getContext().startActivity(secondary);
                     JSObject out = new JSObject();
-                    out.put("ok", false);
+                    out.put("ok", true);
+                    call.resolve(out);
+                } catch (Exception e) {
+                    boolean fallbackOk = launchIntentInternal(secondaryPkg, null);
+                    JSObject out = new JSObject();
+                    out.put("ok", fallbackOk);
                     out.put("fallbackFullscreen", true);
                     call.resolve(out);
-                    return;
                 }
-
-                mainHandler.postDelayed(() -> {
-                    boolean secondaryOk = launchIntentInternal(secondaryPkg, null);
-                    JSObject out = new JSObject();
-                    out.put("ok", secondaryOk);
-                    if (!secondaryOk) {
-                        out.put("fallbackFullscreen", true);
-                    }
-                    call.resolve(out);
-                }, 420);
-            }, 420);
+            }, 300);
         });
     }
 
@@ -404,7 +401,6 @@ public class ShiftDriveLauncherPlugin extends Plugin {
         JSObject out = new JSObject();
         out.put("location", location);
         out.put("bluetooth", bluetooth);
-        out.put("accessibility", SplitScreenService.isRunning());
         out.put("installPackages", installPackages);
         return out;
     }

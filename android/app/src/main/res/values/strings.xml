@@ -4,5 +4,4 @@
     <string name="title_activity_main">ShiftDrive</string>
     <string name="package_name">com.shiftdrive.launcher</string>
     <string name="custom_url_scheme">com.shiftdrive.launcher</string>
-    <string name="split_screen_service_desc">ใช้สำหรับกดปุ่มเปิดแบ่ง 2 หน้าจอ (เช่น แผนที่ + YouTube) บนกล่อง Android 13 เท่านั้น ไม่เก็บหรืออ่านข้อมูลบนหน้าจอ</string>
 </resources>
